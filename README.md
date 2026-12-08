@@ -1,6 +1,6 @@
 # Indelevel Studios — Landing Page
 
-Site institucional da Indelevel Studios. Construído em HTML puro com React via CDN — sem build, sem bundler, zero dependências locais.
+Site institucional da Indelevel Studios. Construído em HTML puro com React — sem build e sem bundler. As bibliotecas ficam em `vendor/` e são servidas pelo próprio site, sem CDN externo.
 
 ## Rodar localmente
 
@@ -13,9 +13,11 @@ Abra [http://localhost:3000](http://localhost:3000). Qualquer servidor HTTP est�
 ## Estrutura
 
 ```
-├── index.html              # Entry point — carrega todas as dependências via CDN
+├── index.html              # Entry point — carrega as dependências de vendor/ e os .jsx
 ├── assets/                 # Logos SVG (dark, light, header, large)
+├── vendor/                 # React, ReactDOM, Babel Standalone e Three.js (cópias fixas, ver abaixo)
 └── src/
+    ├── boundary.jsx        # SafeBoundary: um erro numa seção não apaga a página inteira
     ├── data.jsx            # Todo o conteúdo editável (textos, CTAs, depoimentos, FAQ…)
     ├── app.jsx             # Componente raiz + configuração de tweaks
     ├── sections-top.jsx    # Nav, Hero, Trusted, Pain, Solution
@@ -54,13 +56,20 @@ window.postMessage({ type: '__activate_edit_mode' }, '*')
 
 As opções disponíveis estão em `TWEAK_DEFAULTS` no topo de [src/app.jsx](src/app.jsx).
 
-## Dependências (CDN)
+## Dependências (`vendor/`)
 
-Carregadas diretamente no `index.html` — nada precisa ser instalado:
+Cópias fixas, servidas pelo próprio site. Antes vinham do unpkg; um CDN lento ou bloqueado deixava a página preta (IND-907).
 
-- [React 18](https://react.dev) + ReactDOM
-- [Babel Standalone](https://babeljs.io/docs/babel-standalone) — transpila JSX no browser
-- [Three.js 0.160](https://threejs.org) — animação de fundo do hero
+| Arquivo | Pacote | Origem |
+|---|---|---|
+| `react.production.min.js` | [React](https://react.dev) 18.3.1 | `https://unpkg.com/react@18.3.1/umd/react.production.min.js` |
+| `react-dom.production.min.js` | ReactDOM 18.3.1 | `https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js` |
+| `babel.min.js` | [Babel Standalone](https://babeljs.io/docs/babel-standalone) 7.29.0 — transpila JSX no browser | `https://unpkg.com/@babel/standalone@7.29.0/babel.min.js` |
+| `three.min.js` | [Three.js](https://threejs.org) 0.160.0 — animação de fundo do hero | `https://unpkg.com/three@0.160.0/build/three.min.js` |
+
+Para atualizar uma versão, baixe o arquivo novo da origem para `vendor/` e troque a versão nesta tabela e no comentário do `index.html`.
+
+O fundo animado do hero é decorativo: sem WebGL (aceleração de hardware desligada, GPU bloqueada pelo navegador), o `DottedSurface` desliga sozinho e o resto da página segue normal. Cada seção do `App` fica dentro de um `SafeBoundary`, para que um erro nela não desmonte a página inteira.
 
 ## Deploy
 

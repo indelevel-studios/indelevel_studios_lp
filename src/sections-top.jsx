@@ -162,7 +162,15 @@ function DottedSurface() {
     camera.position.set(0, 320, 1200);
     camera.lookAt(0, 0, 0);
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    // Sem WebGL (aceleração desligada, GPU na lista de bloqueio, política do
+    // navegador), o three lança erro aqui. O fundo é decorativo: segue sem ele.
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    } catch (err) {
+      console.warn('[DottedSurface] WebGL indisponível; fundo animado desligado.', err);
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
@@ -286,7 +294,7 @@ function Hero({ ctaVariant, secondaryVariant }) {
 
   return (
     <section className="hero" id="top">
-      <DottedSurface/>
+      <SafeBoundary name="DottedSurface"><DottedSurface/></SafeBoundary>
       <div className="dotted-veil"/>
       <div className="hero-grain"/>
       <div className="container hero-inner">
