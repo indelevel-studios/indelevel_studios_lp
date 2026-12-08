@@ -1,6 +1,7 @@
 /* Indelevel Studios — Main App */
 
 const { useState, useEffect } = React;
+const { SafeBoundary } = window;
 const { Nav, Hero, Trusted, Pain, Solution } = window.IndelevelTop;
 const { Benefits, Stats, Testimonials, Offer } = window.IndelevelMid;
 const { Objections, Guarantee, Urgency, Faq, FinalCta, PS, Footer, WaFloat } = window.IndelevelBot;
@@ -36,24 +37,24 @@ function App() {
 
   return (
     <>
-      <Nav scrolled={scrolled}/>
-      <Hero ctaVariant={t.ctaVariant} secondaryVariant={t.secondaryVariant}/>
-      <Trusted/>
-      <Pain/>
-      <Solution/>
-      <Benefits/>
-      <Stats/>
-      <Testimonials/>
-      <Offer ctaVariant={t.ctaVariant}/>
-      <Objections/>
-      <Guarantee/>
-      <Urgency/>
-      <Faq/>
-      <FinalCta ctaVariant={t.ctaVariant}/>
-      <PS/>
-      <Footer/>
-      {t.showFloatingWa && <WaFloat/>}
-      <IndelevelTweaks tweaks={t} setTweak={setTweak}/>
+      <SafeBoundary name="Nav"><Nav scrolled={scrolled}/></SafeBoundary>
+      <SafeBoundary name="Hero"><Hero ctaVariant={t.ctaVariant} secondaryVariant={t.secondaryVariant}/></SafeBoundary>
+      <SafeBoundary name="Trusted"><Trusted/></SafeBoundary>
+      <SafeBoundary name="Pain"><Pain/></SafeBoundary>
+      <SafeBoundary name="Solution"><Solution/></SafeBoundary>
+      <SafeBoundary name="Benefits"><Benefits/></SafeBoundary>
+      <SafeBoundary name="Stats"><Stats/></SafeBoundary>
+      <SafeBoundary name="Testimonials"><Testimonials/></SafeBoundary>
+      <SafeBoundary name="Offer"><Offer ctaVariant={t.ctaVariant}/></SafeBoundary>
+      <SafeBoundary name="Objections"><Objections/></SafeBoundary>
+      <SafeBoundary name="Guarantee"><Guarantee/></SafeBoundary>
+      <SafeBoundary name="Urgency"><Urgency/></SafeBoundary>
+      <SafeBoundary name="Faq"><Faq/></SafeBoundary>
+      <SafeBoundary name="FinalCta"><FinalCta ctaVariant={t.ctaVariant}/></SafeBoundary>
+      <SafeBoundary name="PS"><PS/></SafeBoundary>
+      <SafeBoundary name="Footer"><Footer/></SafeBoundary>
+      {t.showFloatingWa && <SafeBoundary name="WaFloat"><WaFloat/></SafeBoundary>}
+      <SafeBoundary name="IndelevelTweaks"><IndelevelTweaks tweaks={t} setTweak={setTweak}/></SafeBoundary>
     </>
   );
 }
